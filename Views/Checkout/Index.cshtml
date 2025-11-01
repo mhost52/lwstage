@@ -1,0 +1,88 @@
+﻿@model Order
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h2>Checkout</h2>
+
+<form method="post" action="/Checkout/Submit">
+    <div class="form-group">
+        <label for="CustomerName">Name</label>
+        <input type="text" class="form-control" id="CustomerName" name="CustomerName" required />
+    </div>
+    <div class="form-group">
+        <label for="CustomerEmail">Email</label>
+        <input type="email" class="form-control" id="CustomerEmail" name="CustomerEmail" required />
+    </div>
+    <h3>Order Summary</h3>
+    <table class="table" id="orderSummaryTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Items.Count; i++)
+            {
+                <tr>
+                    <td>@Model.Items[i].Name</td>
+                    <td class="price">@Model.Items[i].Price</td>
+                    <td>
+                        <input type="hidden" name="Items[@i].ProductId" value="@Model.Items[i].ProductId" />
+                        <input type="hidden" name="Items[@i].Name" value="@Model.Items[i].Name" />
+                        <input type="hidden" name="Items[@i].Price" value="@Model.Items[i].Price" />
+                        <input type="number" class="form-control quantity" name="Items[@i].Quantity" value="@Model.Items[i].Quantity" min="1" />
+                    </td>
+                    <td class="item-total">@(@Model.Items[i].Price * @Model.Items[i].Quantity)</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">Total Amount</td>
+                <td id="totalAmount">@Model.TotalAmount</td> <!-- Displaying Total Amount -->
+            </tr>
+        </tfoot>
+    </table>
+    <button type="submit" class="btn btn-primary">Submit Order</button>
+</form>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const quantityInputs = document.querySelectorAll(".quantity");
+        const orderSummaryTable = document.getElementById("orderSummaryTable");
+        const totalAmountElement = document.getElementById("totalAmount");
+
+        function updateTotal() {
+            let totalAmount = 0;
+            const rows = orderSummaryTable.querySelectorAll("tbody tr");
+
+            rows.forEach(row => {
+                const priceElement = row.querySelector(".price");
+                const quantityInput = row.querySelector(".quantity");
+                const itemTotalElement = row.querySelector(".item-total");
+
+                const price = parseFloat(priceElement.textContent);
+                const quantity = parseInt(quantityInput.value);
+
+                const itemTotal = price * quantity;
+                itemTotalElement.textContent = itemTotal.toFixed(2);
+                totalAmount += itemTotal;
+            });
+
+            totalAmountElement.textContent = totalAmount.toFixed(2);
+        }
+
+        quantityInputs.forEach(input => {
+            input.addEventListener("change", updateTotal);
+            input.addEventListener("input", updateTotal);
+        });
+
+        // Initial calculation
+        updateTotal();
+    });
+</script>

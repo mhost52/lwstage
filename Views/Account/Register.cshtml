@@ -1,0 +1,140 @@
+﻿@model User
+
+@* <h2>Registrasi</h2>
+<form asp-action="Register" method="post">
+    <label>Username:</label>
+    <input type="text" asp-for="Username" required />
+
+    <label>Password:</label>
+    <input type="password" asp-for="PasswordHash" required />
+
+    <button type="submit">Daftar</button>
+</form>
+
+<a asp-action="Login" class="btn btn-primary">Login</a>
+
+<p>@TempData["Message"]</p> *@
+
+@{
+    ViewData["Title"] = "Pendaftaran Akun Pencari Kerja";
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2b2d42;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #0077b6;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #023e8a;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Formulir Pendaftaran Akun</h2>
+        <form asp-action="Register" method="post">
+            @* <label asp-for="NamaLengkap"></label>
+            <input asp-for="NamaLengkap" class="form-control" />
+            <span asp-validation-for="NamaLengkap" class="text-danger"></span>
+ *@
+            <label>Username:</label>
+            <input type="text" asp-for="Username" required />
+
+            <label>Password:</label>
+            <input type="password" asp-for="PasswordHash" required />
+
+            <button type="submit">Daftar</button>
+
+            <a asp-action="Login" class="btn btn-primary">Login</a>
+
+            @* <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+
+            <label asp-for="Telepon"></label>
+            <input asp-for="Telepon" class="form-control" />
+            <span asp-validation-for="Telepon" class="text-danger"></span>
+
+            <label asp-for="KodeVerifikasi"></label>
+            <input asp-for="KodeVerifikasi" class="form-control" placeholder="Masukkan kode yang dikirim ke email Anda" />
+            <span asp-validation-for="KodeVerifikasi" class="text-danger"></span> *@
+
+            @* <button type="submit">Daftar Sekarang</button> *@
+        </form>
+       @*  <div class="footer">
+            © 2025 Portal Karier Indonesia
+        </div> *@
+    </div>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
+</body>
+</html>

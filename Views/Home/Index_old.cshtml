@@ -1,0 +1,24 @@
+﻿@model Person_old
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div style="min-height: 400px; overflow-y: auto;">
+
+    <header class="bg-primary text-white text-center py-5">
+        <h1>@Model.Name</h1>
+        <p>@Model.Title</p>
+    </header>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Email            : @Model.Email</p>
+        <p>Phone/Whatsapp   : @Model.Phone</p>
+        <p>
+            React.JS + ASP Core Demo Link : <a href="https://billycvreactaspcore.runasp.net/">Click Me</a>
+            @* <a href="@Model.LinkedIn" target="_blank">LinkedIn</a> | *@
+            @* <a href="@Model.GitHub" target="_blank">GitHub</a> *@
+        </p>
+    </section>
+</div>

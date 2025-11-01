@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Portal Karier & Psikotes";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Jika menggunakan layout
+
+}
+
+@* <header>
+    <div class="logo">Career Network</div>
+    <button class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+    <nav class="nav-menu">
+        <a href="#fitur">Fitur</a>
+        <a href="formpsikotespendaftaranpsikotes.html">Tes Psikotes</a>
+        <a href="formemployeependaftaranpencarikerja.html">Daftar</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+</header> *@
+
+<section class="hero">
+    <h1>Bangun Masa Depan Karier Anda</h1>
+    <p>Temukan peluang kerja terbaik dan uji potensi Anda melalui tes psikotes interaktif.</p>
+    @* <a href="/Employee" class="cta-button">Mulai Sekarang</a> *@
+    <a href="/Person" class="cta-button">Masuk Sebagai Pencari Kerja</a>
+    @* <a class="nav-link" href="/Account">Masuk/Daftar</a> *@
+</section>
+
+<section id="fitur" class="features">
+    <h2>Kenapa Memilih Kami?</h2>
+    <div class="feature-grid">
+        @* <a href="/Employee/Details/1"> *@
+        <a href="/Person">
+            <div class="feature-item">
+                <h3>🔍 Profil Profesional</h3>
+                <p>Bangun CV online lengkap dengan pengalaman dan portofolio.</p>
+            </div>
+        </a>
+        <a href="formpsokotespendaftaranpsikotes.html">
+            <div class="feature-item">
+                <h3>🧠 Tes Psikotes</h3>
+                <p>Ikuti tes pilihan ganda dan skenario dengan timer dan navigasi dinamis.</p>
+            </div>
+        </a>
+        <a href="formemployeeintepretasipsikotes.html">
+            <div class="feature-item">
+                <h3>📊 Hasil & Analisis</h3>
+                <p>Perekrut dapat melihat hasil tes dan mengundang Anda ke tahap berikutnya.</p>
+            </div>
+        </a>
+        <a href="formemployeepengaturanprivasi.html">
+            <div class="feature-item">
+                <h3>🔒 Privasi & Kontrol</h3>
+                <p>Atur siapa yang bisa melihat profil Anda dan aktifkan pencarian oleh perekrut.</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<section id="tes" class="psychotest">
+    <h2>Uji Potensi Anda</h2>
+    <p>Ikuti tes yang dirancang untuk mengukur kemampuan logika, kepribadian, dan kesiapan kerja Anda.</p>
+    <a href="/Quiz/Question" class="cta-button">Ikuti Tes</a>
+</section>
+
+<section id="perekrut" class="recruiter">
+    <h2>Solusi Cerdas untuk Perekrut</h2>
+    <p>Portal ini dirancang tidak hanya untuk pencari kerja, tapi juga untuk Anda yang mencari talenta terbaik.</p>
+    <div class="recruiter-grid">
+        <a href="formemployerfilter.html">
+            <div class="recruiter-item">
+                <h3>📂 Kelola Kandidat</h3>
+                <p>Lihat profil, riwayat tes, dan status pelamar dalam satu dashboard yang mudah digunakan.</p>
+            </div>
+        </a>
+        <a href="formpsikotesmodulpsikotesinteraktif.html">
+            <div class="recruiter-item">
+                <h3>🧪 Tes Kustom</h3>
+                <p>Buat tes psikotes atau teknikal sesuai kebutuhan posisi dan kirim undangan langsung ke kandidat.</p>
+            </div>
+        </a>
+        <a href="formpsikotestresult.html">
+            <div class="recruiter-item">
+                <h3>📈 Analisis & Filter</h3>
+                <p>Gunakan filter pintar untuk menyaring kandidat berdasarkan skor, pengalaman, dan lokasi.</p>
+            </div>
+        </a>
+        <a href="formemployeeundanganinterview.html">
+            <div class="recruiter-item">
+                <h3>🔔 Notifikasi & Undangan</h3>
+                <p>Kirim undangan tes, wawancara, atau follow-up otomatis ke kandidat yang Anda pilih.</p>
+            </div>
+        </a>
+    </div>
+    <a href="/JobPostings" class="cta-button">Masuk Sebagai Perekrut</a>
+</section>
+
+<section id="kontak" class="contact">
+    <h2>Hubungi Kami</h2>
+    <p>Tim kami siap membantu Anda dalam proses pendaftaran dan penggunaan platform.</p>
+    <ul>
+        <li>Email: support@Career Network.id</li>
+        <li>WhatsApp: +62 812-3456-7890</li>
+    </ul>
+</section>
+
+@* <footer>
+    <p>&copy; 2025 Career Network. Semua hak dilindungi.</p>
+    <p><a href="#">Kebijakan Privasi</a> | <a href="#">Syarat & Ketentuan</a></p>
+</footer>
+ *@
+
+@section Scripts {
+    <script>
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        toggleButton.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    </script>
+}

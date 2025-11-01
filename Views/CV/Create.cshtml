@@ -1,0 +1,35 @@
+﻿@model CV
+
+<form asp-action="Create">
+    <div>
+        <label>Nama Lengkap</label>
+        <input asp-for="NamaLengkap" />
+    </div>
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" />
+    </div>
+    <div>
+        <label>Ringkasan</label>
+        <textarea asp-for="Ringkasan"></textarea>
+    </div>
+
+    <div id="pengalaman-container">
+        @foreach (var pengalaman in Model.PengalamanKerjaList)
+        {
+            <partial name="_PengalamanForm" model="pengalaman" />
+        }
+    </div>
+
+
+    <button type="button" onclick="tambahPengalaman()">Tambah Pengalaman</button>
+    <button type="submit">Simpan</button>
+</form>
+
+@section Scripts {
+    <script>
+        function tambahPengalaman() {
+            // Bisa pakai AJAX atau template hidden untuk menambah form pengalaman kerja
+        }
+    </script>
+}

@@ -1,0 +1,19 @@
+﻿@model IEnumerable<JobPosting>
+
+<h2>Lowongan Kerja</h2>
+
+<form asp-action="Search" method="get">
+    <input type="text" name="keyword" placeholder="Cari lowongan..." />
+    <button type="submit">Cari</button>
+</form>
+
+<a href="/JobPostings/Create">Tambah Lowongan</a>
+<ul>
+    @foreach (var job in Model)
+    {
+        <li>
+            <strong>@job.Title</strong> di @job.Company (@job.Location) - @job.PostedDate.ToShortDateString()
+            <p>@job.Description</p>
+        </li>
+    }
+</ul>

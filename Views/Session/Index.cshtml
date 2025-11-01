@@ -1,0 +1,15 @@
+﻿@model MyFancyCV.Models.SessionModel
+
+@{
+    ViewData["Title"] = "Session Page";
+}
+
+<h2>Session Page</h2>
+
+<form method="post">
+    <label for="sessionValue">Enter Value:</label>
+    <input type="text" id="sessionValue" name="SessionValue" value="@Model.SessionValue">
+    <button type="submit">Set Session</button>
+</form>
+
+<p>Session Value: @Model.SessionValue</p>

@@ -1,0 +1,174 @@
+﻿<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2b2d42;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #0077b6;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+            button:hover {
+                background-color: #023e8a;
+            }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+
+@model Person
+
+
+<h2>Daftar Orang</h2>
+
+<!-- Form input untuk satu nama -->
+
+<h2>Edit Profil</h2>
+<div style="margin-top: 20px;">
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-primary">Lihat Detail Profil</a>
+</div>
+
+
+<form asp-action="EditPerson" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <label>ID Akun:</label>
+    <input asp-for="IdAccount" required />
+    <br />
+
+    <label>Nama:</label>
+    <input asp-for="Name" required />
+    <br />
+
+    <label>Email:</label>
+    <input asp-for="Email" required />
+    <br />
+
+    <label>Tempat Lahir:</label>
+    <input asp-for="BirthPlace" />
+    <br />
+
+    <button type="submit">Simpan Semua</button>
+</form>
+
+
+@* <h2>Profil</h2>
+<p><strong>Nama:</strong> @Model.Name</p>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Tempat Lahir:</strong> @Model.BirthPlace</p> *@
+
+<form asp-action="AddJob" method="post">
+    <div>
+        <input type="text" name="Title" placeholder="Judul Pekerjaan" required />
+        <input type="text" name="Description" placeholder="Deskripsi Pekerjaan" required />
+    </div>
+    <button type="submit">Tambah Pekerjaan</button>
+</form>
+
+<hr />
+
+<!-- Tabel daftar orang -->
+<table border="1">
+    <thead>
+        <tr>
+            <th>Judul</th>
+            <th>Deskripsi</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+    <tbody>
+            @foreach (var job in Model.Jobs)
+            {
+            <tr>
+                <form asp-action="EditJob" method="post">
+                    <input type="hidden" name="Id" value="@job.Id" />
+                <td>
+                    <input type="text" name="Title" value="@job.Title" required />
+                </td>
+                <td>
+                    <input type="text" name="Description" value="@job.Description" required />
+                </td>
+                <td>
+                    <button type="submit">Simpan</button>
+                    <a asp-action="DeleteJob" asp-route-id="@job.Id">Hapus</a>
+                </td>
+                </form>
+            </tr>
+            }
+    </tbody>
+
+    </tbody>
+</table>
+
+<!-- Script untuk menambah pekerjaan -->
+@section Scripts {
+    <script>
+        let jobIndex = 1;
+        function addJob() {
+            const container = document.getElementById("job-container");
+            const div = document.createElement("div");
+            div.classList.add("job-entry");
+            div.innerHTML = `
+                        <input type="text" name="Jobs[${jobIndex}].Title" placeholder="Judul Pekerjaan" required />
+                        <input type="text" name="Jobs[${jobIndex}].Description" placeholder="Deskripsi Pekerjaan" required />
+                    `;
+            container.appendChild(div);
+            jobIndex++;
+        }
+    </script>
+}

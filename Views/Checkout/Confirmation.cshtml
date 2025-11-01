@@ -1,0 +1,11 @@
+﻿@{
+    ViewData["Title"] = "Order Confirmation";
+    var totalAmount = ViewBag.TotalAmount;
+}
+
+<h2>Order Confirmation</h2>
+
+<p>Thank you for your order! Your order has been placed successfully.</p>
+<p><strong>Total Amount:</strong> @totalAmount</p>
+
+<a href="/Products" class="btn btn-primary">Continue Shopping</a>

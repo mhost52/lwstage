@@ -1,0 +1,13 @@
+-----------MONSTERASP------------------
+bwcv.runasp.net
+Dear customer,
+Thank you for choosing our MonsterASP.NET Hosting & Freehosting and joining us!
+Control panel login details:
+URL: https://admin.monsterasp.net
+E-mail: billywinata32@yahoo.com
+Password: DiabloxRaptor22
+
+https://forum.monsterasp.net/d/55-403-forbidden-access-is-denied/3
+https://help.monsterasp.net/books/deploy/page/how-to-deploy-net-core-web-application-using-visual-studio
+"DefaultConnection": "Server=db10226.databaseasp.net;Database=db10226;User ID=db10226;Password=iA!5+9Ew4Zq?;MultipleActiveResultSets=true" //Trusted_Connection=True;
+----------MONSTERASP END---------------

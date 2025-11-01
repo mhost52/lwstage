@@ -1,0 +1,46 @@
+﻿@model IEnumerable<CV>
+
+@{
+    ViewData["Title"] = "Daftar CV";
+}
+
+<h2>Daftar CV</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ Tambah CV Baru</a>
+
+@foreach (var cv in Model)
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>@cv.NamaLengkap</h4>
+            <small>@cv.Email</small>
+        </div>
+        <div class="card-body">
+            <p><strong>Ringkasan:</strong> @cv.Ringkasan</p>
+
+            <h5>Pengalaman Kerja:</h5>
+            @if (cv.PengalamanKerjaList != null && cv.PengalamanKerjaList.Any())
+            {
+                <ul class="list-group">
+                    @foreach (var pengalaman in cv.PengalamanKerjaList)
+                    {
+                        <li class="list-group-item">
+                            <strong>@pengalaman.Posisi</strong> di <em>@pengalaman.Perusahaan</em><br />
+                            <small>@pengalaman.TanggalMulai.ToString("MMM yyyy") - @(pengalaman.TanggalSelesai?.ToString("MMM yyyy") ?? "Sekarang")</small><br />
+                            <p>@pengalaman.Deskripsi</p>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="text-muted">Belum ada pengalaman kerja.</p>
+            }
+
+            <div class="mt-3">
+                <a asp-action="Edit" asp-route-id="@cv.Id" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Delete" asp-route-id="@cv.Id" class="btn btn-sm btn-danger">Hapus</a>
+            </div>
+        </div>
+    </div>
+}

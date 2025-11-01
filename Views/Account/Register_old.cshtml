@@ -1,0 +1,16 @@
+﻿@model User
+
+<h2>Registrasi</h2>
+<form asp-action="Register" method="post">
+    <label>Username:</label>
+    <input type="text" asp-for="Username" required />
+
+    <label>Password:</label>
+    <input type="password" asp-for="PasswordHash" required />
+
+    <button type="submit">Daftar</button>
+</form>
+
+<a asp-action="Login" class="btn btn-primary">Login</a>
+
+<p>@TempData["Message"]</p>

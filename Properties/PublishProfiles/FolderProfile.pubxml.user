@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+https://go.microsoft.com/fwlink/?LinkID=208121.
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\DEPLOYASPCORE</_PublishTargetUrl>
+    <History>True|2025-04-29T03:00:57.4797827Z||;True|2025-04-29T10:00:06.8235783+07:00||;True|2024-11-23T19:05:31.6547805+07:00||;True|2024-11-20T09:13:54.9519939+07:00||;True|2024-11-20T09:13:06.7823336+07:00||;True|2024-11-17T09:47:32.3731816+07:00||;True|2024-11-17T09:45:17.7274086+07:00||;True|2024-11-17T09:44:51.2697654+07:00||;True|2024-11-17T09:41:36.9688716+07:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

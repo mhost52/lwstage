@@ -1,0 +1,251 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #fff;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 1rem;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Responsive Menu */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background-color: #fff;
+        width: 100%;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu a {
+        color: #333;
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+}
+
+nav a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(to right, #0073e6, #00bfff);
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+    .hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+    .cta-button:hover {
+        background-color: #ADD8E6;
+        color: #003366;
+    }
+
+/* Features */
+.features {
+    padding: 3rem 2rem;
+    background-color: #fff;
+}
+
+    .features h2 {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.feature-item {
+    background-color: #f0f8ff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Psychotest */
+.psychotest {
+    padding: 3rem 2rem;
+    background-color: #e6f2ff;
+    text-align: center;
+}
+
+/* Recruit
+/* Recruiter Section */
+.recruiter {
+    padding: 3rem 2rem;
+    background-color: #fefefe;
+    text-align: center;
+}
+
+    .recruiter h2 {
+        margin-bottom: 1rem;
+        font-size: 2rem;
+        color: #004080;
+    }
+
+    .recruiter p {
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+.recruiter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.recruiter-item {
+    background-color: #e6f2ff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+    .recruiter-item h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+        color: #003366;
+    }
+
+    .recruiter-item p {
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+/* Contact Section */
+.contact {
+    padding: 3rem 2rem;
+    background-color: #fff;
+    text-align: center;
+}
+
+    .contact h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: #004080;
+    }
+
+    .contact p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .contact ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .contact li {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+/* Footer */
+footer {
+    background-color: #004080;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+    footer a {
+        color: #cce6ff;
+        text-decoration: none;
+        margin: 0 0.5rem;
+    }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+/* Link Reset for Feature & Recruiter Cards */
+.feature-grid a,
+.recruiter-grid a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Utility: Smooth transitions */
+.nav-menu {
+    transition: all 0.3s ease-in-out;
+}
+
+.cta-button {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}

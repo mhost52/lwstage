@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var username = ViewData["Username"] as string;
+}
+
+<h1>Selamat datang di Dashboard!</h1>
+<p id="status">Memverifikasi akses...</p>
+@if (!string.IsNullOrEmpty(username))
+{
+    <p>Anda login sebagai: <strong>@username</strong></p>
+}
+else
+{
+    <p>Username tidak ditemukan!</p>
+}
+
+
+<script>
+    function verifyToken() {
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+            document.getElementById("status").innerText = "Akses ditolak! Silakan login terlebih dahulu.";
+            return;
+        }
+
+        fetch('/Jwt/Verify', {
+            method: 'GET',
+            headers: { 'Authorization': 'Bearer ' + token }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Token tidak valid!");
+            }
+            return response.json();
+        })
+        .then(data => {
+            document.getElementById("status").innerText = "Akses diberikan! Selamat datang, " + data.username;
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            document.getElementById("status").innerText = "Token tidak valid. Silakan login ulang.";
+        });
+    }
+
+    verifyToken();
+</script>
+
+<a href="index.html">Kembali ke halaman utama</a>
