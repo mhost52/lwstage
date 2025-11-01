@@ -1,0 +1,60 @@
+Berikut adalah langkah-langkah untuk meng-upload source code ke GitHub menggunakan Git:
+
+---
+
+### 🛠️ **Persiapan Awal**
+1. **Install Git**  
+   Jika belum terpasang, unduh dan install Git dari [git-scm.com](https://git-scm.com/).
+
+2. **Buat Akun GitHub**  
+   Jika belum punya, daftar di [github.com](https://github.com/).
+
+3. **Buat Repository Baru di GitHub**
+   - Masuk ke GitHub.
+   - Klik tombol **New repository**.
+   - Isi nama repository, deskripsi (opsional), dan pilih public/private.
+   - Klik **Create repository**.
+
+---
+
+### 💻 **Upload Source Code dari Lokal**
+> Asumsikan kamu sudah punya folder project di komputer.
+
+1. **Buka Terminal / Git Bash**
+2. **Masuk ke Folder Project**
+   ```bash
+   cd path/ke/folder-project
+   ```
+
+3. **Inisialisasi Git**
+   ```bash
+   git init
+   ```
+
+4. **Tambahkan Remote Origin**
+   ```bash
+   git remote add origin https://github.com/username/nama-repo.git
+   ```
+
+5. **Tambahkan Semua File**
+   ```bash
+   git add .
+   ```
+
+6. **Commit Perubahan**
+   ```bash
+   git commit -m "Initial commit"
+   ```
+
+7. **Push ke GitHub**
+   ```bash
+   git branch -M main
+   git push -u origin main
+   ```
+
+---
+
+### ✅ **Selesai!**
+Sekarang source code kamu sudah ada di GitHub. Kamu bisa cek di halaman repository yang tadi kamu buat.
+
+Kalau kamu pakai **Visual Studio Code**, kamu juga bisa upload langsung lewat fitur Source Control. Mau saya tunjukkan juga caranya via VS Code?
