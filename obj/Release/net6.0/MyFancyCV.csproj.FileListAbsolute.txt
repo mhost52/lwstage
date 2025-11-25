@@ -427,7 +427,6 @@ D:\Lw\Pa Bakhtiar\JBASPCORE\bin\Release\net6.0\Microsoft.Extensions.Caching.Abst
 D:\Lw\Pa Bakhtiar\JBASPCORE\bin\Release\net6.0\Microsoft.Extensions.Caching.Memory.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\bin\Release\net6.0\Microsoft.Extensions.Configuration.Abstractions.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\bin\Release\net6.0\Microsoft.Extensions.DependencyInjection.dll
-D:\Lw\Pa Bakhtiar\JBASPCORE\bin\Release\net6.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\bin\Release\net6.0\Microsoft.Extensions.Logging.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\bin\Release\net6.0\Microsoft.Extensions.Logging.Abstractions.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\bin\Release\net6.0\Microsoft.Extensions.Options.dll
@@ -470,6 +469,7 @@ D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\MyFancyCV.csproj.CoreCompileInput
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\MyFancyCV.MvcApplicationPartsAssemblyInfo.cache
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\MyFancyCV.RazorAssemblyInfo.cache
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\MyFancyCV.RazorAssemblyInfo.cs
+D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\MyFancyCV.sourcelink.json
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\staticwebassets.build.json
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\staticwebassets.development.json
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\staticwebassets\msbuild.MyFancyCV.Microsoft.AspNetCore.StaticWebAssets.props

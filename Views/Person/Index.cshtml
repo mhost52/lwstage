@@ -67,13 +67,57 @@
             font-size: 14px;
             color: #555;
         }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: stretch; /* memastikan tinggi konsisten */
+        }
+
+            .action-buttons button,
+            .action-buttons a {
+                padding: 10px 16px;
+                border-radius: 6px;
+                font-size: 14px;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                display: inline-flex;
+                align-items: center;
+                height: 40px; /* tinggi tetap */
+                box-sizing: border-box;
+            }
+
+            .action-buttons button {
+                background-color: #38b000;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+                .action-buttons button:hover {
+                    background-color: #2d6a4f;
+                }
+
+            .action-buttons a {
+                background-color: #ef233c;
+                color: white;
+                border: none;
+            }
+
+                .action-buttons a:hover {
+                    background-color: #d90429;
+                }
+
+
     </style>
 </head>
 
 @model Person
 
 
-<h2>Daftar Orang</h2>
+@* <h2>Daftar Orang</h2> *@
 
 <!-- Form input untuk satu nama -->
 
@@ -87,11 +131,11 @@
     <input type="hidden" asp-for="Id" />
 
     <label>ID Akun:</label>
-    <input asp-for="IdAccount" required />
+    <input asp-for="IdAccount" readonly required />
     <br />
 
     <label>Nama:</label>
-    <input asp-for="Name" required />
+    <input asp-for="Name" value="@Model.Name" readonly required />
     <br />
 
     <label>Email:</label>
@@ -116,7 +160,20 @@
         <input type="text" name="Title" placeholder="Judul Pekerjaan" required />
         <input type="text" name="Description" placeholder="Deskripsi Pekerjaan" required />
     </div>
-    <button type="submit">Tambah Pekerjaan</button>
+    <button type="submit">Add Job</button>
+</form>
+
+<h2>Add Education</h2>
+<form asp-action="AddEducation" method="post">
+    <input type="hidden" name="PersonId" value="@Model.Id" />
+    <div>
+        <input type="text" name="InstitutionName" placeholder="Institution Name" required />
+        <input type="text" name="Degree" placeholder="Degree" required />
+        <input type="text" name="Major" placeholder="Major" />
+        <input type="date" name="StartYear" placeholder="Start Year" />
+        <input type="date" name="GraduationYear" placeholder="Graduation Year" />
+    </div>
+    <button type="submit">Add Education</button>
 </form>
 
 <hr />
@@ -144,14 +201,49 @@
                     <input type="text" name="Description" value="@job.Description" required />
                 </td>
                 <td>
-                    <button type="submit">Simpan</button>
-                    <a asp-action="DeleteJob" asp-route-id="@job.Id">Hapus</a>
+                    <div class="action-buttons">
+                        <button type="submit">Simpan</button>
+                        <a asp-action="DeleteJob" asp-route-id="@job.Id">Hapus</a>
+                    </div>
                 </td>
                 </form>
             </tr>
             }
     </tbody>
 
+
+</table>
+
+<h2>Education History</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Institution</th>
+            <th>Degree</th>
+            <th>Major</th>
+            <th>Start</th>
+            <th>Graduation</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var edu in Model.Educations)
+        {
+            <tr>
+                <form asp-action="EditEducation" method="post">
+                <input type="hidden" name="Id" value="@edu.Id" />
+                <td><input type="text" name="InstitutionName" value="@edu.InstitutionName" required /></td>
+                <td><input type="text" name="Degree" value="@edu.Degree" required /></td>
+                <td><input type="text" name="Major" value="@edu.Major" /></td>
+                <td><input type="date" name="StartYear" value="@edu.StartYear.ToString("yyyy-MM-dd")" /></td>
+                <td><input type="date" name="GraduationYear" value="@edu.GraduationYear.ToString("yyyy-MM-dd")" /></td>
+                <td>
+                    <button type="submit">Save</button>
+                    <a asp-action="DeleteEducation" asp-route-id="@edu.Id">Delete</a>
+                </td>
+                </form>
+            </tr>
+        }
     </tbody>
 </table>
 
@@ -167,6 +259,21 @@
                         <input type="text" name="Jobs[${jobIndex}].Title" placeholder="Judul Pekerjaan" required />
                         <input type="text" name="Jobs[${jobIndex}].Description" placeholder="Deskripsi Pekerjaan" required />
                     `;
+            container.appendChild(div);
+            jobIndex++;
+        }
+    </script>
+
+    <script>
+        let jobIndex = 1;
+        function addJob() {
+            const container = document.getElementById("job-container");
+            const div = document.createElement("div");
+            div.classList.add("job-entry");
+            div.innerHTML = `
+                                <input type="text" name="Jobs[${jobIndex}].Title" placeholder="Judul Pekerjaan" required />
+                                <input type="text" name="Jobs[${jobIndex}].Description" placeholder="Deskripsi Pekerjaan" required />
+                            `;
             container.appendChild(div);
             jobIndex++;
         }

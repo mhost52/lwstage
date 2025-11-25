@@ -13,16 +13,18 @@ body {
 
 /* Header */
 header {
+    background: linear-gradient(to right, #e0f0ff, #b3d9ff); /* Gradasi biru muda */
+    padding: 15px 30px;
+    color: #003366; /* Warna teks biru tua */
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 1rem;
-    background-color: #fff;
-    position: relative;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: bold;
 }
 
@@ -42,30 +44,39 @@ header {
 /* Responsive Menu */
 @media (max-width: 768px) {
     .nav-menu {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        right: 0;
-        background-color: #fff;
-        width: 100%;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        display: none; /* sembunyikan default */
     }
 
-        .nav-menu.active {
-            display: flex;
-        }
+    .nav-menu.active {
+        display: flex; /* gunakan flex */
+        flex-direction: column; /* susun ke bawah */
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #fff;
+        width: 200px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
 
     .menu-toggle {
         display: block;
     }
 
     .nav-menu a {
-        color: #333;
-        padding: 1rem;
-        border-bottom: 1px solid #eee;
+        display: block; /* biar full baris */
+        color: #003366; /* teks biru tua */
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        background-color: #e0f0ff; /* biru sangat muda */
+        border-bottom: 1px solid #cce6ff;
     }
+
+        .nav-menu a:hover {
+            background-color: #cce6ff; /* sedikit lebih gelap saat hover */
+        }
 }
+
 
 nav a {
     color: #007bff;

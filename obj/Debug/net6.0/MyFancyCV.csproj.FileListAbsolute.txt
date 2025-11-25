@@ -481,3 +481,4 @@ D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Debug\net6.0\refint\MyFancyCV.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Debug\net6.0\MyFancyCV.pdb
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Debug\net6.0\MyFancyCV.genruntimeconfig.cache
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Debug\net6.0\ref\MyFancyCV.dll
+D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Debug\net6.0\MyFancyCV.sourcelink.json

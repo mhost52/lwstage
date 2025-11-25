@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Employer>
+
+<h2>Registration Successful</h2>
+<p>Here are the registered employers:</p>
+
+@if (Model != null && Model.Any())
+{
+    <ul>
+        @foreach (var employer in Model)
+        {
+            <li>
+                @employer.CompanyName -
+                <a asp-action="Details" asp-route-id="@employer.Id">View Details</a>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No employers registered yet.</p>
+}

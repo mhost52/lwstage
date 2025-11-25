@@ -51,6 +51,71 @@ namespace MyFancyCV.Migrations
                     b.ToTable("Applications");
                 });
 
+            modelBuilder.Entity("Education", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Degree")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("GraduationYear")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("InstitutionName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Major")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PersonId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartYear")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonId");
+
+                    b.ToTable("Education");
+                });
+
+            modelBuilder.Entity("Employer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("CompanyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Industry")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Employer");
+                });
+
             modelBuilder.Entity("Item", b =>
                 {
                     b.Property<int>("Id")
@@ -366,6 +431,17 @@ namespace MyFancyCV.Migrations
                     b.Navigation("JobPosting");
                 });
 
+            modelBuilder.Entity("Education", b =>
+                {
+                    b.HasOne("Person", "Person")
+                        .WithMany("Educations")
+                        .HasForeignKey("PersonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Person");
+                });
+
             modelBuilder.Entity("Job", b =>
                 {
                     b.HasOne("Person", "Person")
@@ -411,6 +487,8 @@ namespace MyFancyCV.Migrations
 
             modelBuilder.Entity("Person", b =>
                 {
+                    b.Navigation("Educations");
+
                     b.Navigation("Jobs");
                 });
 #pragma warning restore 612, 618

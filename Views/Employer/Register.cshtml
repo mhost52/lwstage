@@ -1,0 +1,30 @@
+﻿@model EmployerRegisterViewModel
+
+<h2>Employer Registration</h2>
+
+<form asp-action="Register" method="post">
+    <div>
+        <label asp-for="CompanyName"></label>
+        <input asp-for="CompanyName" />
+        <span asp-validation-for="CompanyName"></span>
+    </div>
+    <div>
+        <label asp-for="ContactEmail"></label>
+        <input asp-for="ContactEmail" />
+        <span asp-validation-for="ContactEmail"></span>
+    </div>
+    <div>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+    <div>
+        <label asp-for="Industry"></label>
+        <input asp-for="Industry" />
+    </div>
+    <button type="submit">Register</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

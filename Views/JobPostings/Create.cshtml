@@ -1,5 +1,9 @@
 ﻿@model JobPosting
 
+@{ 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
 <h2>Tambah Lowongan</h2>
 <form asp-action="Create">
     <input asp-for="Title" placeholder="Judul" /><br />

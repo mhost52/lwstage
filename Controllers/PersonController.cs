@@ -13,9 +13,29 @@ public class PersonController : Controller
 
     public async Task<IActionResult> Index()
     {
-        var person = await _context.People.Include(p => p.Jobs).FirstOrDefaultAsync();
+        var username = HttpContext.Session.GetString("Username");
+        var idAccount = HttpContext.Session.GetString("IdAccount");
+
+        if (username == null)
+        {
+            return RedirectToAction("Login", "Account");
+        }
+
+        var person = await _context.People.Include(p => p.Jobs).Include(p => p.Educations).FirstOrDefaultAsync();
+
+        if (person != null)
+        {
+            //if (string.IsNullOrEmpty(person.Name))
+            //{
+                person.Name = username;
+                person.IdAccount = idAccount;
+            //}
+            // Set nilai Name dari session
+        }
+
         return View(person);
     }
+
 
 
     [HttpGet]
@@ -114,7 +134,8 @@ public class PersonController : Controller
 
     public async Task<IActionResult> Details(int id)
     {
-        var person = await _context.People.Include(p => p.Jobs).FirstOrDefaultAsync(p => p.Id == id);
+        //var person = await _context.People.Include(p => p.Jobs).FirstOrDefaultAsync(p => p.Id == id);
+        var person = await _context.People.Include(p => p.Jobs).Include(p => p.Educations).FirstOrDefaultAsync(p => p.Id == id);
         if (person == null)
         {
             return NotFound();
@@ -122,6 +143,35 @@ public class PersonController : Controller
         return View(person);
     }
 
+    [HttpPost]
+    public async Task<IActionResult> AddEducation(Education education)
+    {
+        var person = await _context.People.FirstOrDefaultAsync();
+        if (person == null)
+        {
+            // Buat person default jika belum ada
+            person = new Person { Name = "Profil Utama" };
+            _context.People.Add(person);
+            await _context.SaveChangesAsync();
+        }
+
+        education.PersonId = person.Id;
+        _context.Educations.Add(education);
+        await _context.SaveChangesAsync();
+        return RedirectToAction("Index");
+    }
+
+
+    public async Task<IActionResult> DeleteEducation(int id)
+    {
+        var education = await _context.Educations.FindAsync(id);
+        if (education != null)
+        {
+            _context.Educations.Remove(education);
+            await _context.SaveChangesAsync();
+        }
+        return RedirectToAction("Index");
+    }
 
 
 }

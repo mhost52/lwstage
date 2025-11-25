@@ -10,10 +10,16 @@ public class AppDbContext : DbContext
     public DbSet<CV> CVs { get; set; }
     public DbSet<PengalamanKerja> PengalamanKerja { get; set; }
     public DbSet<Person> People { get; set; }
+
+    public DbSet<Education> Education { get; set; }
     public DbSet<Job> Jobs { get; set; }
 
     public DbSet<JobPosting> JobPostings { get; set; }
+
+    public DbSet<Education> Educations { get; set; }
     public DbSet<Application> Applications { get; set; }
+
+    public DbSet<Employer> Employer { get; set; }
 
     //quiz
 

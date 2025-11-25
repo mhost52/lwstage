@@ -53,6 +53,7 @@ public class AccountController : Controller
         if (user != null && user.VerifyPassword(model.PasswordHash))
         {
             HttpContext.Session.SetString("Username", user.Username);
+            HttpContext.Session.SetString("IdAccount", Convert.ToString(user.Id));
             return RedirectToAction("Dashboard");
         }
         ViewBag.ErrorMessage = "Username atau Password salah!";

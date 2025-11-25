@@ -15,7 +15,6 @@ D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\PubTmp\Out\Microsoft.Extensions.C
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\PubTmp\Out\Microsoft.Extensions.Caching.Memory.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\PubTmp\Out\Microsoft.Extensions.Configuration.Abstractions.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\PubTmp\Out\Microsoft.Extensions.DependencyInjection.dll
-D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\PubTmp\Out\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\PubTmp\Out\Microsoft.Extensions.Logging.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\PubTmp\Out\Microsoft.Extensions.Logging.Abstractions.dll
 D:\Lw\Pa Bakhtiar\JBASPCORE\obj\Release\net6.0\PubTmp\Out\Microsoft.Extensions.Options.dll

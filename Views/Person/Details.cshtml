@@ -120,5 +120,39 @@ else
     <p><em>Belum ada riwayat pekerjaan.</em></p>
 }
 
+<hr />
+
+<h3>Riwayat Pendidikan</h3>
+@if (Model.Educations != null && Model.Educations.Any())
+{
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Institusi</th>
+                <th>Gelar</th>
+                <th>Jurusan</th>
+                <th>Mulai</th>
+                <th>Lulus</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var edu in Model.Educations)
+            {
+                <tr>
+                    <td>@edu.InstitutionName</td>
+                    <td>@edu.Degree</td>
+                    <td>@edu.Major</td>
+                    <td>@edu.StartYear.ToString("yyyy")</td>
+                    <td>@edu.GraduationYear.ToString("yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p><em>Belum ada riwayat pendidikan.</em></p>
+}
+
 <br />
 <a asp-action="Index">Kembali ke Daftar</a>

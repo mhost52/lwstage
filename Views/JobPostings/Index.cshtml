@@ -1,5 +1,9 @@
 ﻿@model IEnumerable<JobPosting>
 
+@{ 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
 <h2>Lowongan Kerja</h2>
 
 <form asp-action="Search" method="get">

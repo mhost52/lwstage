@@ -1,0 +1,18 @@
+﻿@model Employer
+
+<h2>Employer Details</h2>
+
+@if (Model != null)
+{
+    <div>
+        <p><strong>Company Name:</strong> @Model.CompanyName</p>
+        <p><strong>Contact Email:</strong> @Model.ContactEmail</p>
+        <p><strong>Industry:</strong> @Model.Industry</p>
+    </div>
+    @* <a asp-action="Details" asp-route-id="@Model.Id">View Full Details</a> *@
+}
+else
+{
+    <h3>No employer registered yet.</h3>
+    <p>Please <a asp-action="Register">register your company</a> to get started.</p>
+}

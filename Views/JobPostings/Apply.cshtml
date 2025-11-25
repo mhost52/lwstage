@@ -1,4 +1,9 @@
-﻿<form asp-action="Apply" enctype="multipart/form-data">
+﻿@{    
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Jika menggunakan layout
+
+}
+
+<form asp-action="Apply" enctype="multipart/form-data">
     <input type="text" name="ApplicantName" placeholder="Nama" /><br />
     <input type="email" name="Email" placeholder="Email" /><br />
     <input type="file" name="CV" /><br />
