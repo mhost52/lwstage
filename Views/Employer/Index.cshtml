@@ -10,7 +10,10 @@
         <p><strong>Industry:</strong> @Model.Industry</p>
     </div>
     <div>
-        <a href="/JobPostings" class="cta-button">Posting Job</a>
+        <a asp-controller="JobPostings" asp-action="Index" asp-route-employerId="@Model.Id" class="cta-button">
+            Posting Job
+        </a>
+
     </div>
     @* <a asp-action="Details" asp-route-id="@Model.Id">View Full Details</a> *@
 }

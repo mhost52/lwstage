@@ -12,30 +12,43 @@ using MyFancyCV.Models;
             _context = context;
         }
 
-        public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int? employerId)
+    {
+        if (employerId.HasValue)
         {
-            return View(await _context.JobPostings.ToListAsync());
+            var jobs = await _context.JobPostings
+                .Where(j => j.EmployerId == employerId.Value)
+                .ToListAsync();
+
+            ViewBag.EmployerId = employerId.Value; // kirim ke view
+            return View(jobs);
         }
 
-        public IActionResult Create()
-        {
-            return View();
-        }
+        return View(await _context.JobPostings.ToListAsync());
+    }
 
-        [HttpPost]
-        public async Task<IActionResult> Create(JobPosting job)
-        {
-            if (ModelState.IsValid)
-            {
-                job.PostedDate = DateTime.Now;
-                _context.Add(job);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View(job);
-        }
+    public IActionResult Create(int employerId)
+    {
+        ViewBag.EmployerId = employerId;
+        return View();
+    }
 
-        public async Task<IActionResult> Search(string keyword)
+    [HttpPost]
+    public async Task<IActionResult> Create(JobPosting job, int employerId)
+    {
+        if (ModelState.IsValid)
+        {
+            job.PostedDate = DateTime.Now;
+            job.EmployerId = employerId; // set EmployerId
+            _context.Add(job);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index), new { employerId = employerId });
+        }
+        ViewBag.EmployerId = employerId;
+        return View(job);
+    }
+
+    public async Task<IActionResult> Search(string keyword)
         {
             var results = _context.JobPostings
                 .Where(j => j.Title.Contains(keyword) || j.Company.Contains(keyword));
